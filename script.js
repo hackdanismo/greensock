@@ -1,3 +1,6 @@
+// Register the ScrollTrigger plugin
+gsap.registerPlugin(ScrollTrigger);
+
 // Use GSAP to select the element and animate towards a new state.
 gsap.to(".box", {
     // Move the element horizontally by 200 pixels
@@ -10,4 +13,42 @@ gsap.to(".box", {
     scale: 1.5,
     // Run the animation for two seconds
     duration: 2
+});
+
+// Use GSAP to select the element and animate from the state.
+gsap.from(".box-two", {
+    // Animation will trigger when the element is in the viewport on page scroll using ScrollTrigger
+    scrollTrigger: ".box-two",
+    // The starting position of the box element, which is off-screen
+    x: -200,
+    // The element starts at full opacity and is hidden initially
+    opacity: 0,
+    // Run the animation for 1.5 seconds
+    duration: 1.5
+});
+
+// Use GSAP to link animation directly to page scrollbar
+gsap.to(".box-three", {
+    // Move the element horizontally by 200 pixels
+    x: 200,
+    // The element rotates 360 degrees as it moves horizontally
+    rotation: 360,
+    // Original size, but increase value if the element needs to grow as it animates
+    scale: 1.5,
+    scrollTrigger: {
+        // Element that triggers the animation
+        trigger: ".box-three",
+        // Where the animation starts
+        start: "top 80%",
+        // Where the animation ends
+        end: "top 20%",
+        // Links animation to scrolling up/down the page
+        scrub: true,
+        // Add smooth animation catch-up
+        scrub: 1,
+        // Displays debugging markers (development)
+        //markers: true,
+        // Hold the element in place while scrolling
+        pin: true
+    }
 });
