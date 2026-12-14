@@ -1,6 +1,18 @@
 // Register the ScrollTrigger plugin
 gsap.registerPlugin(ScrollTrigger);
 
+// Animate a heading on the page load
+gsap.from("h1", {
+    // Starting position of the heading, 50px below end position
+    y: 50,
+    // Heading has full opacity and this reduces as the animation runs
+    opacity: 0,
+    // Run the animation for 1.5 seconds
+    duration: 1.5,
+    // Easing animation selection
+    ease: "power3.out"
+});
+
 // Use GSAP to select the element and animate towards a new state.
 gsap.to(".box", {
     // Move the element horizontally by 200 pixels
