@@ -1,6 +1,20 @@
 // Register the ScrollTrigger plugin
 gsap.registerPlugin(ScrollTrigger);
 
+// Target all h2 heading elements on the page
+gsap.utils.toArray("h2").forEach(heading => {
+    gsap.from(heading, {
+        y: 50,
+        opacity: 0,
+        duration: 1.5,
+        ease: "power3.out",
+        scrollTrigger: {
+            trigger: heading,
+            start: "top 85%"
+        }
+    });
+});
+
 // Animate a heading on the page load
 gsap.from("h1", {
     // Starting position of the heading, 50px below end position

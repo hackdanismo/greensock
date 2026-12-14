@@ -1,0 +1,117 @@
+/*
+ * CSS Structure.
+ * Base styles within a single CSS stylesheet to aid initial page layout and styling for web pages and web applications.
+ *
+ * Author: Dan Jackson (Hackdanismo).
+ * Released under the MIT Licence: https://opensource.org/licenses/MIT
+ */
+
+@layer properties, structure, headings, copy, flow;
+
+@layer properties {
+    /* 
+     * :root makes the custom properties globally accessible through the stylesheet. 
+     * CSS properties are applied using the var keyword, for example: var(--property-name)
+     * Fallback values can be added should a property not be used or found, for example: var(--property-name, 1rem)
+     */
+    :root {
+        /* Structure */
+        --section-padding-min: 1rem;
+        --section-padding-max: 2rem;
+
+        /* Container */
+        --container-max-width: 1240px;
+        --container-gutter: 2rem;
+
+        /* Flow */
+        --flow-spacing: 1rem;
+    }
+}
+
+@layer structure {
+    /* Apply class to a <section> element, e.g. <section class="section"> ... </section> */
+    .section {
+        /*
+         * The padding-block property is used to add vertical padding to the top and bottom of the section.
+         * Avoids small screens having huge spacing and large screens being too cramped.
+         *
+         * 1rem: the vertical spacing between sections is never less than this value, ideal for mobile spacing.
+         * 2rem: the maximum vertical spacing, usually on desktop and large screens.
+         * 8vw: is 8% of the viewport width.
+         */
+        padding-block: clamp(var(--section-padding-min, 1rem), 8vw, var(--section-padding-max, 2rem));
+    }
+
+    /* Target a section element that has a section directly below. */
+    .section:has(+ .section) {
+        /* Remove the padding from the bottom of a section when another section follows below. */
+        padding-bottom: 0;
+    }
+
+    /* Apply class to a <div> element, usually inside of a <section>, e.g. <div class="container"> ... </div> */
+    .container {
+        /*
+         * Allow the container to shrink naturally on small screens and remain responsive. 
+         * The outer edge is consistent as the padding and max-width are included.
+         * This helps to avoid needing separate horizontal padding on the container and keeps the gutter consistent.
+         *
+         * 100% - 2rem: keeps 1rem of space on each side of the container to ensure padding is applied on smaller screens.
+         * 1240px: maximum width of the container to prevent it increasing too wide on larger screens.
+         * min(...): used to select the smaller of the two values and allow the container to be responsive. 
+         */
+        width: min(100% - var(--container-gutter, 2rem), var(--container-max-width, 1240px));
+        /* Center the container horizontally. */
+        margin-inline: auto;
+    }
+}
+
+@layer headings {
+    h1, h2, h3, h4, h5, h6 {
+        /* Avoid line breaks when headings break into multiple lines. */
+        text-wrap: balance;
+        /* Break any long words or unbroken strings so that they avoid overflowing the parent container. */
+        overflow-wrap: break-word;
+    }
+}
+
+@layer copy {
+    p {
+        /* Display readable, natural-looking text blocks with line breaks. */
+        text-wrap: pretty;
+        /* Break any long words or unbroken strings so that they avoid overflowing the parent container. */
+        overflow-wrap: break-word;
+    }
+
+    li, figcaption {
+        /* Display readable, natural-looking text blocks with line breaks. */
+        text-wrap: pretty;
+    }
+}
+
+@layer flow {
+    /*
+     * Select every direct child of the element with the class of .flow
+     * Allow the parent element to have an equal padding or margin around the whole content.
+     * Add a .flow class to a <div> element to create the container, for example: <div class="flow"> ... </div>
+     */
+    .flow > * {
+        /* Remove the margin from the bottom of each direct child element. */
+        margin-bottom: 0;
+    }
+
+    /* Select every direct child, except the first child, in the flow container. */
+    .flow > * + * {
+        /* Provide vertical spacing between elements, except the first child. */
+        margin-top: var(--flow-spacing, 1rem);
+    }
+
+    /* Remove the default margin from headings inside of the flow container using the :where function. */
+    .flow :where(h1, h2, h3, h4, h5, h6) {
+        margin: 0;
+    }
+
+    /* Remove the margin from the first paragraph in the flow container if it does not follow a heading element. */
+    .flow > p:first-of-type:not(h1 + p, h2 + p, h3 + p, h4 + p, h5 + p, h6 + p) {
+        margin-top: 0;
+    }
+}
