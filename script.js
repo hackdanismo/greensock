@@ -2,499 +2,384 @@
    REGISTER GSAP PLUGINS
 ========================================== */
 
-// Register the SplitText and ScrollTrigger plugins
-gsap.registerPlugin(SplitText, ScrollTrigger);
+if (typeof gsap !== "undefined" &&
+    typeof SplitText !== "undefined" &&
+    typeof ScrollTrigger !== "undefined") {
 
-// Check the user's reduced motion preference
-const reducedMotion = window.matchMedia(
-    "(prefers-reduced-motion: reduce)"
-).matches;
+    initialiseWebsite();
+
+}
 
 
 /* ==========================================
-   HERO TITLE MASKED REVEAL
+   INITIALISE WEBSITE
 ========================================== */
 
-if (!reducedMotion) {
+function initialiseWebsite() {
 
-    SplitText.create(".hero-title", {
+    // Register the required GSAP plugins
+    gsap.registerPlugin(SplitText, ScrollTrigger);
 
-        // Split the H1 into individual words
-        type: "words",
+    // Check the user's reduced motion preference
+    const reducedMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+    ).matches;
 
-        // Create a mask around each word
-        mask: "words",
 
-        // Automatically re-split when required
-        autoSplit: true,
+    /* ==========================================
+       HERO TITLE MASKED REVEAL
+    ========================================== */
 
-        onSplit(self) {
+    if (!reducedMotion) {
 
-            return gsap.from(self.words, {
+        SplitText.create(".hero-title", {
 
-                // Start each word below its mask
-                yPercent: 120,
+            // Split the H1 into individual words
+            type: "words",
 
-                // Start each word invisible
-                opacity: 0,
+            // Create a mask around each word
+            mask: "words",
 
-                // Delay between each word
-                stagger: 0.12,
+            // Automatically re-split when required
+            autoSplit: true,
 
-                // Animation duration
-                duration: 1.1,
+            onSplit(self) {
 
-                // Start quickly and gradually slow down
-                ease: "power4.out"
+                return gsap.from(self.words, {
 
-            });
+                    // Start below the masking container
+                    yPercent: 120,
 
-        }
+                    // Start completely invisible
+                    opacity: 0,
 
-    });
+                    // Delay between each word
+                    stagger: 0.12,
+
+                    // Animation duration
+                    duration: 1.1,
+
+                    // Animation easing
+                    ease: "power4.out"
+
+                });
+
+            }
+
+        });
+
+    }
 
 
     /* ==========================================
        SCROLL-TRIGGERED H2 ANIMATIONS
     ========================================== */
 
-    // Select all H2 headings and loop through them
-    gsap.utils.toArray("h2").forEach(heading => {
+    if (!reducedMotion) {
 
-        gsap.from(heading, {
+        gsap.utils.toArray("h2").forEach(heading => {
 
-            // Start 50 pixels below the original position
-            y: 50,
+            gsap.from(heading, {
 
-            // Start completely invisible
-            opacity: 0,
+                // Starting vertical position
+                y: 50,
 
-            // Animation duration
-            duration: 1.5,
+                // Starting opacity
+                opacity: 0,
 
-            // Animation easing
-            ease: "power3.out",
+                duration: 1.5,
 
-            // Configure the scroll trigger
-            scrollTrigger: {
+                ease: "power3.out",
 
-                // Use the current heading as the trigger
-                trigger: heading,
+                scrollTrigger: {
 
-                // Trigger when the heading enters the viewport
-                start: "top 85%"
+                    trigger: heading,
 
-            }
+                    // Start when the heading enters the viewport
+                    start: "top 85%",
+
+                    // Only play the animation once
+                    once: true
+
+                }
+
+            });
 
         });
 
-    });
-
-}
+    }
 
 
-/* ==========================================
-   SELECT NAVIGATION ELEMENTS
-========================================== */
+    /* ==========================================
+       SELECT NAVIGATION ELEMENTS
+    ========================================== */
 
-const siteHeader = document.querySelector(".site-header");
+    const siteHeader = document.querySelector(".site-header");
 
-const siteLogo = document.querySelector(".site-logo");
+    const siteLogo = document.querySelector(".site-logo");
 
-const menuToggle = document.querySelector(".menu-toggle");
+    const menuToggle = document.querySelector(".menu-toggle");
 
-const menuLabel = document.querySelector(".menu-label");
+    const menuLabel = document.querySelector(".menu-label");
 
-const menuOverlay = document.querySelector(".menu-overlay");
+    const menuOverlay = document.querySelector(".menu-overlay");
 
-const menuCaption = document.querySelector(".menu-caption");
+    const menuCaption = document.querySelector(".menu-caption");
 
-const menuFooter = document.querySelector(".menu-footer");
+    const menuFooter = document.querySelector(".menu-footer");
 
-const menuLinks = gsap.utils.toArray(".menu-link");
+    const menuLinks = gsap.utils.toArray(".menu-link");
 
-const menuLines = gsap.utils.toArray(".menu-line");
+    const menuLines = gsap.utils.toArray(".menu-line");
 
-const mainContent = document.querySelector("main");
+    const mainContent = document.querySelector("main");
 
-const siteFooter = document.querySelector(".site-footer");
+    const siteFooter = document.querySelector(".site-footer");
 
-
-// Track whether the menu is currently open
-let menuOpen = false;
-
-
-/* ==========================================
-   INITIAL NAVIGATION STATES
-========================================== */
-
-// Enable the enhanced navigation styles
-siteHeader.classList.add("menu-enhanced");
-
-// Display the menu toggle button
-menuToggle.hidden = false;
-
-// Disable interaction with the closed menu
-menuOverlay.inert = true;
+    // Track whether the menu is open
+    let menuOpen = false;
 
 
-// Position the menu above the viewport
-gsap.set(menuOverlay, {
+    /* ==========================================
+       INITIAL NAVIGATION STATES
+    ========================================== */
 
-    yPercent: -100,
+    siteHeader.classList.add("menu-enhanced");
 
-    visibility: "hidden"
+    if (!reducedMotion) {
 
-});
-
-
-// Position the links below their masking containers
-gsap.set(menuLinks, {
-
-    yPercent: 120
-
-});
-
-
-// Hide the navigation caption and footer
-gsap.set([menuCaption, menuFooter], {
-
-    opacity: 0,
-
-    y: 20
-
-});
-
-
-/* ==========================================
-   NAVIGATION ANIMATION TIMELINE
-========================================== */
-
-// Create a paused timeline that can play and reverse
-const menuTimeline = gsap.timeline({
-
-    paused: true,
-
-    // Execute when the closing animation finishes
-    onReverseComplete() {
-
-        finishClosingMenu();
+        siteHeader.classList.add("motion-enabled");
 
     }
 
-});
+    menuToggle.hidden = false;
 
+    menuOverlay.inert = true;
 
-// Add animations to the timeline
-menuTimeline
-
-
-    /* ------------------------------------------
-       FULLSCREEN OVERLAY
-    ------------------------------------------ */
-
-    .to(menuOverlay, {
-
-        // Move the overlay into the viewport
-        yPercent: 0,
-
-        duration: 0.85,
-
-        ease: "power4.inOut"
-
-    }, 0)
-
-
-    /* ------------------------------------------
-       HEADER COLOUR
-    ------------------------------------------ */
-
-    .to(siteHeader, {
-
-        // Match the fullscreen menu text colour
-        color: "var(--menu-foreground)",
-
-        duration: 0.4,
-
-        ease: "power2.out"
-
-    }, 0.15)
-
-
-    /* ------------------------------------------
-       FIRST HAMBURGER LINE
-    ------------------------------------------ */
-
-    .to(menuLines[0], {
-
-        // Move the line down to the centre
-        y: 3.5,
-
-        // Rotate into the first half of the cross
-        rotation: 45,
-
-        duration: 0.4,
-
-        ease: "power3.inOut"
-
-    }, 0)
-
-
-    /* ------------------------------------------
-       SECOND HAMBURGER LINE
-    ------------------------------------------ */
-
-    .to(menuLines[1], {
-
-        // Move the line up to the centre
-        y: -3.5,
-
-        // Rotate into the second half of the cross
-        rotation: -45,
-
-        duration: 0.4,
-
-        ease: "power3.inOut"
-
-    }, 0)
-
-
-    /* ------------------------------------------
-       MASKED NAVIGATION LINK REVEAL
-    ------------------------------------------ */
-
-    .to(menuLinks, {
-
-        // Move each link into its visible area
-        yPercent: 0,
-
-        // Duration of each link animation
-        duration: 0.9,
-
-        // Delay between each link
-        stagger: 0.09,
-
-        ease: "power4.out"
-
-    }, 0.35)
-
-
-    /* ------------------------------------------
-       NAVIGATION CAPTION
-    ------------------------------------------ */
-
-    .to(menuCaption, {
-
-        y: 0,
-
-        opacity: 1,
-
-        duration: 0.6,
-
-        ease: "power3.out"
-
-    }, 0.4)
-
-
-    /* ------------------------------------------
-       NAVIGATION FOOTER
-    ------------------------------------------ */
-
-    .to(menuFooter, {
-
-        y: 0,
-
-        opacity: 1,
-
-        duration: 0.6,
-
-        ease: "power3.out"
-
-    }, 0.65);
-
-
-/* ==========================================
-   OPEN NAVIGATION
-========================================== */
-
-function openMenu() {
-
-    // Update the current menu state
-    menuOpen = true;
-
-    // Update the button's accessibility state
-    menuToggle.setAttribute("aria-expanded", "true");
-
-    // Change the button label
-    menuLabel.textContent = "Close";
-
-    // Prevent the background from scrolling
-    document.body.classList.add("menu-open");
-
-    // Disable interaction with the background
-    mainContent.inert = true;
-    siteFooter.inert = true;
-
-    // Enable interaction with the navigation
-    menuOverlay.inert = false;
-
-    // Make the navigation visible
+    // Position the menu above the viewport
     gsap.set(menuOverlay, {
 
-        visibility: "visible"
-
-    });
-
-    // Respect the reduced motion preference
-    if (reducedMotion) {
-
-        // Jump directly to the final animation state
-        menuTimeline.progress(1).pause();
-
-    } else {
-
-        // Play the opening animation at normal speed
-        menuTimeline.timeScale(1).play();
-
-    }
-
-}
-
-
-/* ==========================================
-   FINISH CLOSING NAVIGATION
-========================================== */
-
-function finishClosingMenu() {
-
-    // Do not hide the menu if it has reopened
-    if (menuOpen) {
-        return;
-    }
-
-    // Hide the navigation overlay
-    gsap.set(menuOverlay, {
+        yPercent: -100,
 
         visibility: "hidden"
 
     });
 
-    // Restore normal page scrolling
-    document.body.classList.remove("menu-open");
+    // Position each link below its mask
+    gsap.set(menuLinks, {
 
-    // Restore interaction with the page
-    mainContent.inert = false;
-    siteFooter.inert = false;
+        yPercent: 120
 
-    // Recalculate ScrollTrigger positions
-    ScrollTrigger.refresh();
+    });
 
-}
+    // Hide the caption and footer
+    gsap.set([menuCaption, menuFooter], {
 
+        opacity: 0,
 
-/* ==========================================
-   CLOSE NAVIGATION
-========================================== */
+        y: 20
 
-function closeMenu(returnFocus = true, immediate = false) {
-
-    // Update the current menu state
-    menuOpen = false;
-
-    // Update the button's accessibility state
-    menuToggle.setAttribute("aria-expanded", "false");
-
-    // Restore the button label
-    menuLabel.textContent = "Menu";
-
-    // Return keyboard focus to the toggle button
-    if (returnFocus) {
-
-        menuToggle.focus({
-            preventScroll: true
-        });
-
-    }
-
-    // Disable interaction with the navigation
-    menuOverlay.inert = true;
-
-    // Close immediately when required
-    if (
-        reducedMotion ||
-        immediate ||
-        menuTimeline.progress() === 0
-    ) {
-
-        menuTimeline.progress(0).pause();
-
-        finishClosingMenu();
-
-    } else {
-
-        // Reverse the timeline at 1.5 times normal speed
-        menuTimeline.timeScale(1.5).reverse();
-
-    }
-
-}
+    });
 
 
-/* ==========================================
-   MENU TOGGLE CLICK EVENT
-========================================== */
+    /* ==========================================
+       NAVIGATION ANIMATION TIMELINE
+    ========================================== */
 
-menuToggle.addEventListener("click", () => {
+    const menuTimeline = gsap.timeline({
 
-    if (menuOpen) {
+        paused: true,
 
-        closeMenu();
+        onReverseComplete() {
 
-    } else {
-
-        openMenu();
-
-    }
-
-});
-
-
-/* ==========================================
-   NAVIGATION LINK CLICK EVENTS
-========================================== */
-
-menuLinks.forEach(link => {
-
-    link.addEventListener("click", event => {
-
-        // Allow modified clicks to behave normally
-        if (
-            event.ctrlKey ||
-            event.metaKey ||
-            event.shiftKey ||
-            event.altKey
-        ) {
-
-            return;
+            finishClosingMenu();
 
         }
 
-        // Select the destination section
-        const target = document.getElementById(
+    });
 
-            link.hash.slice(1)
+    menuTimeline
 
-        );
+        // Slide the overlay into position
+        .to(menuOverlay, {
 
-        // Close the menu immediately so anchor scrolling works
-        closeMenu(true, true);
+            yPercent: 0,
 
-        // Move keyboard focus to the selected section
-        if (target) {
+            duration: 0.85,
 
-            target.setAttribute("tabindex", "-1");
+            ease: "power4.inOut"
 
-            target.focus({
+        }, 0)
+
+        // Change the header colour
+        .to(siteHeader, {
+
+            color: getComputedStyle(document.documentElement)
+                .getPropertyValue("--menu-foreground")
+                .trim(),
+
+            duration: 0.4,
+
+            ease: "power2.out"
+
+        }, 0.15)
+
+        // Rotate the first hamburger line
+        .to(menuLines[0], {
+
+            y: 3.5,
+
+            rotation: 45,
+
+            duration: 0.4,
+
+            ease: "power3.inOut"
+
+        }, 0)
+
+        // Rotate the second hamburger line
+        .to(menuLines[1], {
+
+            y: -3.5,
+
+            rotation: -45,
+
+            duration: 0.4,
+
+            ease: "power3.inOut"
+
+        }, 0)
+
+        // Reveal the navigation links
+        .to(menuLinks, {
+
+            yPercent: 0,
+
+            duration: 0.9,
+
+            stagger: 0.09,
+
+            ease: "power4.out"
+
+        }, 0.35)
+
+        // Reveal the caption
+        .to(menuCaption, {
+
+            y: 0,
+
+            opacity: 1,
+
+            duration: 0.6,
+
+            ease: "power3.out"
+
+        }, 0.4)
+
+        // Reveal the navigation footer
+        .to(menuFooter, {
+
+            y: 0,
+
+            opacity: 1,
+
+            duration: 0.6,
+
+            ease: "power3.out"
+
+        }, 0.65);
+
+
+    /* ==========================================
+       OPEN NAVIGATION
+    ========================================== */
+
+    function openMenu() {
+
+        menuOpen = true;
+
+        menuToggle.setAttribute("aria-expanded", "true");
+
+        menuLabel.textContent = "Close";
+
+        document.body.classList.add("menu-open");
+
+        siteHeader.classList.add("menu-active");
+
+        // Disable background interaction
+        mainContent.inert = true;
+
+        siteFooter.inert = true;
+
+        // Enable navigation interaction
+        menuOverlay.inert = false;
+
+        gsap.set(menuOverlay, {
+
+            visibility: "visible"
+
+        });
+
+        // Skip animation for reduced motion
+        if (reducedMotion) {
+
+            menuTimeline.progress(1).pause();
+
+        } else {
+
+            menuTimeline.timeScale(1).play();
+
+        }
+
+    }
+
+
+    /* ==========================================
+       FINISH CLOSING NAVIGATION
+    ========================================== */
+
+    function finishClosingMenu() {
+
+        if (menuOpen) {
+            return;
+        }
+
+        gsap.set(menuOverlay, {
+
+            visibility: "hidden"
+
+        });
+
+        document.body.classList.remove("menu-open");
+
+        siteHeader.classList.remove("menu-active");
+
+        mainContent.inert = false;
+
+        siteFooter.inert = false;
+
+        // Recalculate scroll-trigger positions
+        ScrollTrigger.refresh();
+
+    }
+
+
+    /* ==========================================
+       CLOSE NAVIGATION
+    ========================================== */
+
+    function closeMenu(returnFocus = true, immediate = false) {
+
+        menuOpen = false;
+
+        menuToggle.setAttribute("aria-expanded", "false");
+
+        menuLabel.textContent = "Menu";
+
+        // Restore keyboard focus
+        if (returnFocus) {
+
+            menuToggle.focus({
 
                 preventScroll: true
 
@@ -502,268 +387,654 @@ menuLinks.forEach(link => {
 
         }
 
-    });
+        menuOverlay.inert = true;
 
-});
+        // Close immediately when required
+        if (
+            reducedMotion ||
+            immediate ||
+            menuTimeline.progress() === 0
+        ) {
 
+            menuTimeline.progress(0).pause();
 
-/* ==========================================
-   LOGO CLICK EVENT
-========================================== */
+            finishClosingMenu();
 
-siteLogo.addEventListener("click", () => {
+        } else {
 
-    if (menuOpen) {
+            // Play the closing animation faster
+            menuTimeline.timeScale(1.5).reverse();
 
-        closeMenu(false, true);
+        }
 
     }
 
-});
+
+    /* ==========================================
+       MENU TOGGLE EVENT
+    ========================================== */
+
+    menuToggle.addEventListener("click", () => {
+
+        if (menuOpen) {
+
+            closeMenu();
+
+        } else {
+
+            openMenu();
+
+        }
+
+    });
 
 
-/* ==========================================
-   KEYBOARD ACCESSIBILITY
-========================================== */
+    /* ==========================================
+       SMOOTH ANCHOR NAVIGATION
+    ========================================== */
 
-document.addEventListener("keydown", event => {
+    function navigateToSection(event, link) {
 
-    // Close the menu using the Escape key
-    if (event.key === "Escape" && menuOpen) {
+        // Preserve modified click behaviour
+        if (
+            event.ctrlKey ||
+            event.metaKey ||
+            event.shiftKey ||
+            event.altKey
+        ) {
+            return;
+        }
+
+        const target = document.getElementById(
+            link.hash.slice(1)
+        );
+
+        if (!target) {
+            return;
+        }
 
         event.preventDefault();
 
-        closeMenu();
+        // Close the menu before scrolling
+        if (menuOpen) {
 
-    }
-
-    // Keep keyboard focus inside the open navigation
-    if (event.key === "Tab" && menuOpen) {
-
-        const focusableElements = [
-
-            siteLogo,
-
-            menuToggle,
-
-            ...menuLinks
-
-        ];
-
-        const firstElement = focusableElements[0];
-
-        const lastElement =
-            focusableElements[focusableElements.length - 1];
-
-
-        // Shift + Tab from the first element
-        if (
-            event.shiftKey &&
-            document.activeElement === firstElement
-        ) {
-
-            event.preventDefault();
-
-            lastElement.focus();
+            closeMenu(true, true);
 
         }
 
+        // Update the URL
+        if (window.location.hash !== link.hash) {
 
-        // Tab from the last element
-        if (
-            !event.shiftKey &&
-            document.activeElement === lastElement
-        ) {
-
-            event.preventDefault();
-
-            firstElement.focus();
+            history.pushState(null, "", link.hash);
 
         }
 
-    }
+        // Move focus to the destination
+        target.setAttribute("tabindex", "-1");
 
-});
+        target.focus({
 
-
-/* ==========================================
-   NAVIGATION LINK HOVER ANIMATIONS
-========================================== */
-
-if (!reducedMotion) {
-
-    // Loop through each navigation link
-    menuLinks.forEach(link => {
-
-        // Select the text and arrow inside the current link
-        const text = link.querySelector(".menu-text");
-
-        const arrow = link.querySelector(".menu-arrow");
-
-        // Track hover and keyboard focus independently
-        let isHovered = false;
-
-        let isFocused = false;
-
-
-        // Create a separate timeline for each link
-        const hoverTimeline = gsap.timeline({
-
-            paused: true
+            preventScroll: true
 
         });
 
+        // Scroll to the selected section
+        target.scrollIntoView({
 
-        // Create the hover animation
-        hoverTimeline
+            behavior: reducedMotion ? "instant" : "smooth",
 
-            // Move the navigation text to the right
-            .to(text, {
+            block: "start"
 
-                x: 20,
+        });
 
-                duration: 0.4,
+    }
 
-                ease: "power3.out"
+    menuLinks.forEach(link => {
 
-            }, 0)
+        link.addEventListener("click", event => {
+
+            navigateToSection(event, link);
+
+        });
+
+    });
+
+    siteLogo.addEventListener("click", event => {
+
+        navigateToSection(event, siteLogo);
+
+    });
+
+    const backToTop = document.querySelector(
+        '.site-footer a[href="#home"]'
+    );
+
+    backToTop.addEventListener("click", event => {
+
+        navigateToSection(event, backToTop);
+
+    });
 
 
-            // Reveal and slide the arrow into position
-            .to(arrow, {
+    /* ==========================================
+       KEYBOARD ACCESSIBILITY
+    ========================================== */
 
-                x: 0,
+    document.addEventListener("keydown", event => {
 
-                opacity: 1,
+        // Close the navigation using Escape
+        if (event.key === "Escape" && menuOpen) {
 
-                duration: 0.4,
+            event.preventDefault();
 
-                ease: "power3.out"
+            closeMenu();
 
-            }, 0);
+        }
 
+        // Keep keyboard focus within the menu
+        if (event.key === "Tab" && menuOpen) {
 
-        // Control the hover timeline
-        function updateHoverAnimation() {
+            const focusableElements = [
 
-            if (isHovered || isFocused) {
+                siteLogo,
 
-                hoverTimeline.play();
+                menuToggle,
 
-            } else {
+                ...menuLinks
 
-                hoverTimeline.reverse();
+            ];
+
+            const firstElement = focusableElements[0];
+
+            const lastElement =
+                focusableElements[focusableElements.length - 1];
+
+            if (
+                event.shiftKey &&
+                document.activeElement === firstElement
+            ) {
+
+                event.preventDefault();
+
+                lastElement.focus();
+
+            }
+
+            if (
+                !event.shiftKey &&
+                document.activeElement === lastElement
+            ) {
+
+                event.preventDefault();
+
+                firstElement.focus();
 
             }
 
         }
 
+    });
 
-        // Mouse enters the navigation link
-        link.addEventListener("mouseenter", () => {
 
-            isHovered = true;
+    /* ==========================================
+       NAVIGATION LINK HOVER ANIMATIONS
+    ========================================== */
 
-            updateHoverAnimation();
+    if (!reducedMotion) {
+
+        menuLinks.forEach(link => {
+
+            const text = link.querySelector(".menu-text");
+
+            const arrow = link.querySelector(".menu-arrow");
+
+            let isHovered = false;
+
+            let isFocused = false;
+
+            const hoverTimeline = gsap.timeline({
+
+                paused: true
+
+            });
+
+            hoverTimeline
+
+                .to(text, {
+
+                    x: 20,
+
+                    duration: 0.4,
+
+                    ease: "power3.out"
+
+                }, 0)
+
+                .to(arrow, {
+
+                    x: 0,
+
+                    opacity: 1,
+
+                    duration: 0.4,
+
+                    ease: "power3.out"
+
+                }, 0);
+
+            function updateHoverAnimation() {
+
+                if (isHovered || isFocused) {
+
+                    hoverTimeline.play();
+
+                } else {
+
+                    hoverTimeline.reverse();
+
+                }
+
+            }
+
+            link.addEventListener("mouseenter", () => {
+
+                isHovered = true;
+
+                updateHoverAnimation();
+
+            });
+
+            link.addEventListener("mouseleave", () => {
+
+                isHovered = false;
+
+                updateHoverAnimation();
+
+            });
+
+            link.addEventListener("focus", () => {
+
+                isFocused = true;
+
+                updateHoverAnimation();
+
+            });
+
+            link.addEventListener("blur", () => {
+
+                isFocused = false;
+
+                updateHoverAnimation();
+
+            });
 
         });
 
+    }
 
-        // Mouse leaves the navigation link
-        link.addEventListener("mouseleave", () => {
 
-            isHovered = false;
+    /* ==========================================
+       NEW EFFECT 01
+       ANIMATED NUMBER COUNTERS
+    ========================================== */
 
-            updateHoverAnimation();
+    if (!reducedMotion) {
+
+        // Format numbers using UK conventions
+        const numberFormatter = new Intl.NumberFormat("en-GB");
+
+        // Select all animated counter elements
+        gsap.utils.toArray(".counter").forEach(counter => {
+
+            // Read the final number from the data attribute
+            const targetValue = Number(counter.dataset.target);
+
+            if (!Number.isFinite(targetValue)) {
+                return;
+            }
+
+            // Create an object for GSAP to animate
+            const counterObject = {
+
+                value: 0
+
+            };
+
+            // Display zero before the animation starts
+            counter.textContent = "0";
+
+            // Animate the object's numeric value
+            gsap.to(counterObject, {
+
+                value: targetValue,
+
+                duration: 2.2,
+
+                ease: "power2.out",
+
+                // Only display whole numbers
+                snap: {
+
+                    value: 1
+
+                },
+
+                scrollTrigger: {
+
+                    // Use the associated statistic as the trigger
+                    trigger: counter.closest(".stat-item"),
+
+                    // Start when it enters the viewport
+                    start: "top 85%",
+
+                    // Only run the counter once
+                    once: true
+
+                },
+
+                // Update the displayed number
+                onUpdate() {
+
+                    counter.textContent = numberFormatter.format(
+                        Math.round(counterObject.value)
+                    );
+
+                },
+
+                // Ensure the final number is exact
+                onComplete() {
+
+                    counter.textContent = numberFormatter.format(
+                        targetValue
+                    );
+
+                }
+
+            });
 
         });
 
+    }
 
-        // Keyboard focus enters the navigation link
-        link.addEventListener("focus", () => {
 
-            isFocused = true;
+    /* ==========================================
+       NEW EFFECT 02
+       MASKED IMAGE REVEALS
+    ========================================== */
 
-            updateHoverAnimation();
+    if (!reducedMotion) {
+
+        // Select all image masking containers
+        gsap.utils.toArray(".image-reveal").forEach(wrapper => {
+
+            const image = wrapper.querySelector("img");
+
+            if (!image) {
+                return;
+            }
+
+            // Create a scroll-triggered timeline
+            const revealTimeline = gsap.timeline({
+
+                scrollTrigger: {
+
+                    trigger: wrapper,
+
+                    start: "top 85%",
+
+                    once: true
+
+                }
+
+            });
+
+            revealTimeline
+
+                // Reveal the image from bottom to top
+                .fromTo(wrapper, {
+
+                    // Initially hide the entire image
+                    clipPath: "inset(100% 0% 0% 0%)"
+
+                }, {
+
+                    // Reveal the entire image
+                    clipPath: "inset(0% 0% 0% 0%)",
+
+                    duration: 1.3,
+
+                    ease: "power4.inOut"
+
+                }, 0)
+
+                // Simultaneously zoom out the image
+                .fromTo(image, {
+
+                    scale: 1.3
+
+                }, {
+
+                    scale: 1,
+
+                    duration: 1.6,
+
+                    ease: "power3.out"
+
+                }, 0);
 
         });
 
+    }
 
-        // Keyboard focus leaves the navigation link
-        link.addEventListener("blur", () => {
 
-            isFocused = false;
+    /* ==========================================
+       NEW EFFECT 03
+       PARALLAX IMAGERY
+    ========================================== */
 
-            updateHoverAnimation();
+    if (!reducedMotion) {
+
+        // Select all parallax containers
+        gsap.utils.toArray(".parallax-wrapper").forEach(wrapper => {
+
+            const image = wrapper.querySelector(".parallax-image");
+
+            if (!image) {
+                return;
+            }
+
+            // Move the image vertically within its container
+            gsap.fromTo(image, {
+
+                // Initial image position
+                yPercent: -10
+
+            }, {
+
+                // Final image position
+                yPercent: 10,
+
+                // Keep movement linear
+                ease: "none",
+
+                scrollTrigger: {
+
+                    trigger: wrapper,
+
+                    // Begin as the image enters the viewport
+                    start: "top bottom",
+
+                    // Finish as the image leaves the viewport
+                    end: "bottom top",
+
+                    // Link the animation to scrolling
+                    scrub: 1,
+
+                    // Recalculate on viewport changes
+                    invalidateOnRefresh: true
+
+                }
+
+            });
 
         });
+
+    }
+
+
+    /* ==========================================
+       NEW EFFECT 04
+       HORIZONTAL SCROLLING PROJECTS
+    ========================================== */
+
+    // Enable responsive GSAP animations
+    const media = gsap.matchMedia();
+
+    media.add({
+
+        // Only enable the pinned gallery on suitable screens
+        desktop: "(min-width: 901px) and (min-height: 650px)",
+
+        // Respect the user's reduced motion preference
+        reduceMotion: "(prefers-reduced-motion: reduce)"
+
+    }, context => {
+
+        const { desktop, reduceMotion } = context.conditions;
+
+        // Retain the normal grid layout on smaller screens
+        if (!desktop || reduceMotion) {
+            return;
+        }
+
+        const horizontalSection = document.querySelector(
+            ".horizontal-scroll"
+        );
+
+        const horizontalViewport = horizontalSection.querySelector(
+            ".horizontal-viewport"
+        );
+
+        const horizontalTrack = horizontalSection.querySelector(
+            ".horizontal-track"
+        );
+
+        // Activate the horizontal layout
+        horizontalSection.classList.add("is-horizontal");
+
+        // Calculate the distance the gallery needs to travel
+        function getScrollDistance() {
+
+            const styles = getComputedStyle(horizontalViewport);
+
+            const paddingLeft = parseFloat(styles.paddingLeft) || 0;
+
+            const paddingRight = parseFloat(styles.paddingRight) || 0;
+
+            const availableWidth =
+                horizontalViewport.clientWidth -
+                paddingLeft -
+                paddingRight;
+
+            return Math.max(
+
+                0,
+
+                horizontalTrack.scrollWidth - availableWidth
+
+            );
+
+        }
+
+        // Use a normal layout if horizontal movement is unnecessary
+        if (getScrollDistance() <= 0) {
+
+            horizontalSection.classList.remove("is-horizontal");
+
+            return;
+
+        }
+
+        // Animate the gallery horizontally
+        gsap.to(horizontalTrack, {
+
+            // Move the track towards the left
+            x: () => -getScrollDistance(),
+
+            // Keep the motion linear
+            ease: "none",
+
+            scrollTrigger: {
+
+                trigger: horizontalSection,
+
+                // Pin below the fixed header
+                start: () => `top ${siteHeader.offsetHeight}px`,
+
+                // Determine scroll length dynamically
+                end: () => `+=${Math.max(1, getScrollDistance())}`,
+
+                // Pin the gallery while scrolling
+                pin: true,
+
+                // Keep space for the pinned section
+                pinSpacing: true,
+
+                // Link horizontal movement to vertical scrolling
+                scrub: 1,
+
+                // Reduce pinning flicker
+                anticipatePin: 1,
+
+                // Recalculate on viewport changes
+                invalidateOnRefresh: true
+
+            }
+
+        });
+
+        // Clean up when the media query no longer matches
+        return () => {
+
+            horizontalSection.classList.remove("is-horizontal");
+
+        };
 
     });
 
-}
 
-/**
-// Animate a heading on the page load
-gsap.from("h1", {
-    // Starting position of the heading, 50px below end position
-    y: 50,
-    // Heading has full opacity and this reduces as the animation runs
-    opacity: 0,
-    // Run the animation for 1.5 seconds
-    duration: 1.5,
-    // Easing animation selection
-    ease: "power3.out"
-});
+    /* ==========================================
+       REFRESH SCROLLTRIGGER
+    ========================================== */
 
-// Use GSAP to select the element and animate towards a new state.
-gsap.to(".box", {
-    // Move the element horizontally by 200 pixels
-    x: 200,
-    // The element does not move vertically
-    y: 0,
-    // The element rotates 360 degrees as it moves horizontally
-    rotate: 360,
-    // Original size, but increase value if the element needs to grow as it animates
-    scale: 1.5,
-    // Run the animation for two seconds
-    duration: 2
-});
+    // Refresh once the page assets have loaded
+    if (document.readyState === "complete") {
 
-// Use GSAP to select the element and animate from the state.
-gsap.from(".box-two", {
-    // Animation will trigger when the element is in the viewport on page scroll using ScrollTrigger
-    scrollTrigger: ".box-two",
-    // The starting position of the box element, which is off-screen
-    x: -200,
-    // The element starts at full opacity and is hidden initially
-    opacity: 0,
-    // Run the animation for 1.5 seconds
-    duration: 1.5
-});
+        ScrollTrigger.refresh();
 
-// Use GSAP to link animation directly to page scrollbar
-gsap.to(".box-three", {
-    // Move the element horizontally by 200 pixels
-    x: 200,
-    // The element rotates 360 degrees as it moves horizontally
-    rotation: 360,
-    // Original size, but increase value if the element needs to grow as it animates
-    scale: 1.5,
-    scrollTrigger: {
-        // Element that triggers the animation
-        trigger: ".box-three",
-        // Where the animation starts
-        start: "top 80%",
-        // Where the animation ends
-        end: "top 20%",
-        // Links animation to scrolling up/down the page
-        scrub: true,
-        // Add smooth animation catch-up
-        scrub: 1,
-        // Displays debugging markers (development)
-        //markers: true,
-        // Hold the element in place while scrolling
-        pin: true
+    } else {
+
+        window.addEventListener("load", () => {
+
+            ScrollTrigger.refresh();
+
+        }, {
+
+            once: true
+
+        });
+
     }
-});
-**/
+
+    // Refresh after web fonts have loaded
+    if (document.fonts) {
+
+        document.fonts.ready.then(() => {
+
+            ScrollTrigger.refresh();
+
+        });
+
+    }
+
+}

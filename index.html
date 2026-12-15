@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Description of the web page or website.">
@@ -68,12 +69,10 @@
 
         <div class="header-inner">
 
-            <!-- Website logo -->
             <a href="#home" class="site-logo">
                 studio.
             </a>
 
-            <!-- Menu toggle button -->
             <button
                 class="menu-toggle"
                 type="button"
@@ -84,7 +83,6 @@
 
                 <span class="menu-label">Menu</span>
 
-                <!-- Hamburger icon -->
                 <span class="menu-icon" aria-hidden="true">
                     <span class="menu-line"></span>
                     <span class="menu-line"></span>
@@ -113,114 +111,50 @@
                 <ul class="menu-list">
 
                     <li class="menu-item">
-
                         <a href="#home" class="menu-link">
-
-                            <span class="menu-number" aria-hidden="true">
-                                01
-                            </span>
-
-                            <span class="menu-text">
-                                Home
-                            </span>
-
-                            <span class="menu-arrow" aria-hidden="true">
-                                ↗
-                            </span>
-
+                            <span class="menu-number" aria-hidden="true">01</span>
+                            <span class="menu-text">Home</span>
+                            <span class="menu-arrow" aria-hidden="true">↗</span>
                         </a>
-
                     </li>
 
                     <li class="menu-item">
-
                         <a href="#about" class="menu-link">
-
-                            <span class="menu-number" aria-hidden="true">
-                                02
-                            </span>
-
-                            <span class="menu-text">
-                                About
-                            </span>
-
-                            <span class="menu-arrow" aria-hidden="true">
-                                ↗
-                            </span>
-
+                            <span class="menu-number" aria-hidden="true">02</span>
+                            <span class="menu-text">About</span>
+                            <span class="menu-arrow" aria-hidden="true">↗</span>
                         </a>
-
                     </li>
 
                     <li class="menu-item">
-
                         <a href="#services" class="menu-link">
-
-                            <span class="menu-number" aria-hidden="true">
-                                03
-                            </span>
-
-                            <span class="menu-text">
-                                Services
-                            </span>
-
-                            <span class="menu-arrow" aria-hidden="true">
-                                ↗
-                            </span>
-
+                            <span class="menu-number" aria-hidden="true">03</span>
+                            <span class="menu-text">Services</span>
+                            <span class="menu-arrow" aria-hidden="true">↗</span>
                         </a>
-
                     </li>
 
                     <li class="menu-item">
-
                         <a href="#projects" class="menu-link">
-
-                            <span class="menu-number" aria-hidden="true">
-                                04
-                            </span>
-
-                            <span class="menu-text">
-                                Projects
-                            </span>
-
-                            <span class="menu-arrow" aria-hidden="true">
-                                ↗
-                            </span>
-
+                            <span class="menu-number" aria-hidden="true">04</span>
+                            <span class="menu-text">Projects</span>
+                            <span class="menu-arrow" aria-hidden="true">↗</span>
                         </a>
-
                     </li>
 
                     <li class="menu-item">
-
                         <a href="#contact" class="menu-link">
-
-                            <span class="menu-number" aria-hidden="true">
-                                05
-                            </span>
-
-                            <span class="menu-text">
-                                Contact
-                            </span>
-
-                            <span class="menu-arrow" aria-hidden="true">
-                                ↗
-                            </span>
-
+                            <span class="menu-number" aria-hidden="true">05</span>
+                            <span class="menu-text">Contact</span>
+                            <span class="menu-arrow" aria-hidden="true">↗</span>
                         </a>
-
                     </li>
 
                 </ul>
 
-                <!-- Navigation footer -->
                 <div class="menu-footer">
-
                     <p>Design in motion.</p>
-
                     <p>&copy; 2026</p>
-
                 </div>
 
             </div>
@@ -235,58 +169,393 @@
 
     <main id="main-content" tabindex="-1">
 
-        <!-- Hero section -->
-        <section class="section" id="home">
+        <!-- ======================================
+             HOME / PARALLAX HERO IMAGE
+        ======================================= -->
+
+        <section class="section hero-section" id="home">
 
             <div class="container">
+
+                <p class="section-eyebrow">
+                    Independent Creative Studio — 2026
+                </p>
 
                 <h1 class="hero-title">
                     Welcome to the Website
                 </h1>
 
-            </div>
+                <p class="section-intro">
+                    Exploring the possibilities of design,
+                    development and motion.
+                </p>
 
-        </section>
+                <!-- Parallax image container -->
+                <div class="parallax-wrapper hero-image">
 
-        <!-- About section -->
-        <section class="section" id="about">
+                    <img
+                        class="parallax-image"
+                        src="assets/hero.jpg"
+                        alt="Architectural building with geometric forms"
+                        width="1600"
+                        height="1000"
+                        fetchpriority="high"
+                    >
 
-            <div class="container">
-
-                <h2>Section Heading</h2>
-
-            </div>
-
-        </section>
-
-        <!-- Services section -->
-        <section class="section" id="services">
-
-            <div class="container">
-
-                <h2>Section Heading Two</h2>
+                </div>
 
             </div>
 
         </section>
 
-        <!-- Projects section -->
-        <section class="section" id="projects">
+        <!-- ======================================
+             ABOUT / ANIMATED NUMBER COUNTERS
+        ======================================= -->
+
+        <section class="section about-section" id="about">
 
             <div class="container">
 
-                <h2>Section Heading Three</h2>
+                <p class="section-eyebrow">
+                    01 / About us
+                </p>
+
+                <h2>Creativity in numbers.</h2>
+
+                <p class="section-intro">
+                    Combining experience, creativity and technology
+                    to deliver memorable digital experiences.
+                </p>
+
+                <!-- Example statistics -->
+                <dl class="stats-grid">
+
+                    <div class="stat-item">
+
+                        <dt class="stat-label">
+                            Projects completed
+                        </dt>
+
+                        <dd class="stat-value" aria-hidden="true">
+                            <span class="counter" data-target="150">150</span><span>+</span>
+                        </dd>
+
+                        <dd class="visually-hidden">150+</dd>
+
+                    </div>
+
+                    <div class="stat-item">
+
+                        <dt class="stat-label">
+                            Years of experience
+                        </dt>
+
+                        <dd class="stat-value" aria-hidden="true">
+                            <span class="counter" data-target="12">12</span><span>+</span>
+                        </dd>
+
+                        <dd class="visually-hidden">12+</dd>
+
+                    </div>
+
+                    <div class="stat-item">
+
+                        <dt class="stat-label">
+                            Client satisfaction
+                        </dt>
+
+                        <dd class="stat-value" aria-hidden="true">
+                            <span class="counter" data-target="98">98</span><span>%</span>
+                        </dd>
+
+                        <dd class="visually-hidden">98%</dd>
+
+                    </div>
+
+                    <div class="stat-item">
+
+                        <dt class="stat-label">
+                            Industry awards
+                        </dt>
+
+                        <dd class="stat-value" aria-hidden="true">
+                            <span class="counter" data-target="24">24</span>
+                        </dd>
+
+                        <dd class="visually-hidden">24</dd>
+
+                    </div>
+
+                </dl>
 
             </div>
 
         </section>
 
-        <!-- Contact section -->
-        <section class="section" id="contact">
+        <!-- ======================================
+             SERVICES / MASKED IMAGE REVEALS
+        ======================================= -->
+
+        <section class="section services-section" id="services">
 
             <div class="container">
 
-                <h2>Section Heading Four</h2>
+                <p class="section-eyebrow">
+                    02 / What we do
+                </p>
+
+                <h2>Ideas brought to life.</h2>
+
+                <p class="section-intro">
+                    Thoughtful design, modern development and
+                    expressive animation.
+                </p>
+
+                <div class="services-grid">
+
+                    <!-- Service one -->
+                    <article class="service-card">
+
+                        <div class="image-reveal">
+
+                            <img
+                                src="assets/service-01.jpg"
+                                alt="Creative visual design project"
+                                width="800"
+                                height="1000"
+                                loading="lazy"
+                                decoding="async"
+                            >
+
+                        </div>
+
+                        <div class="service-information">
+                            <span class="card-number">01</span>
+                            <h3>Design</h3>
+                            <p>Distinctive and purposeful visual experiences.</p>
+                        </div>
+
+                    </article>
+
+                    <!-- Service two -->
+                    <article class="service-card">
+
+                        <div class="image-reveal">
+
+                            <img
+                                src="assets/service-02.jpg"
+                                alt="Modern digital development project"
+                                width="800"
+                                height="1000"
+                                loading="lazy"
+                                decoding="async"
+                            >
+
+                        </div>
+
+                        <div class="service-information">
+                            <span class="card-number">02</span>
+                            <h3>Development</h3>
+                            <p>Fast, accessible and modern websites.</p>
+                        </div>
+
+                    </article>
+
+                    <!-- Service three -->
+                    <article class="service-card">
+
+                        <div class="image-reveal">
+
+                            <img
+                                src="assets/service-03.jpg"
+                                alt="Abstract creative motion design"
+                                width="800"
+                                height="1000"
+                                loading="lazy"
+                                decoding="async"
+                            >
+
+                        </div>
+
+                        <div class="service-information">
+                            <span class="card-number">03</span>
+                            <h3>Animation</h3>
+                            <p>Engaging digital experiences through motion.</p>
+                        </div>
+
+                    </article>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- ======================================
+             PROJECTS / HORIZONTAL SCROLLING
+        ======================================= -->
+
+        <section class="section projects-section" id="projects">
+
+            <div class="container">
+
+                <p class="section-eyebrow">
+                    03 / Selected work
+                </p>
+
+                <h2>Explore our projects.</h2>
+
+                <p class="section-intro">
+                    A selection of creative work across
+                    design and development.
+                </p>
+
+            </div>
+
+            <!-- This container becomes pinned -->
+            <div class="horizontal-scroll">
+
+                <!-- Visible gallery area -->
+                <div class="horizontal-viewport">
+
+                    <!-- GSAP moves this track horizontally -->
+                    <div class="horizontal-track">
+
+                        <!-- Project one -->
+                        <article class="project-card">
+
+                            <div class="project-image">
+
+                                <img
+                                    src="assets/project-01.jpg"
+                                    alt="Minimalist architectural project"
+                                    width="1200"
+                                    height="900"
+                                    decoding="async"
+                                >
+
+                            </div>
+
+                            <div class="project-information">
+                                <span class="card-number">01 / Design</span>
+                                <h3>Architectural Forms</h3>
+                            </div>
+
+                        </article>
+
+                        <!-- Project two -->
+                        <article class="project-card">
+
+                            <div class="project-image">
+
+                                <img
+                                    src="assets/project-02.jpg"
+                                    alt="Contemporary brand identity project"
+                                    width="1200"
+                                    height="900"
+                                    decoding="async"
+                                >
+
+                            </div>
+
+                            <div class="project-information">
+                                <span class="card-number">02 / Branding</span>
+                                <h3>Visual Identity</h3>
+                            </div>
+
+                        </article>
+
+                        <!-- Project three -->
+                        <article class="project-card">
+
+                            <div class="project-image">
+
+                                <img
+                                    src="assets/project-03.jpg"
+                                    alt="Creative digital experience"
+                                    width="1200"
+                                    height="900"
+                                    decoding="async"
+                                >
+
+                            </div>
+
+                            <div class="project-information">
+                                <span class="card-number">03 / Development</span>
+                                <h3>Digital Experiences</h3>
+                            </div>
+
+                        </article>
+
+                        <!-- Project four -->
+                        <article class="project-card">
+
+                            <div class="project-image">
+
+                                <img
+                                    src="assets/project-04.jpg"
+                                    alt="Abstract experimental motion artwork"
+                                    width="1200"
+                                    height="900"
+                                    decoding="async"
+                                >
+
+                            </div>
+
+                            <div class="project-information">
+                                <span class="card-number">04 / Motion</span>
+                                <h3>Motion in Design</h3>
+                            </div>
+
+                        </article>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- ======================================
+             CONTACT / PARALLAX IMAGE
+        ======================================= -->
+
+        <section class="section contact-section" id="contact">
+
+            <div class="container">
+
+                <p class="section-eyebrow">
+                    04 / Get in touch
+                </p>
+
+                <h2>Let's create something great.</h2>
+
+                <p class="section-intro">
+                    Great experiences start with a conversation.
+                </p>
+
+                <div class="parallax-wrapper contact-image">
+
+                    <img
+                        class="parallax-image"
+                        src="assets/contact.jpg"
+                        alt="Contemporary architecture surrounded by nature"
+                        width="1600"
+                        height="1000"
+                        loading="lazy"
+                        decoding="async"
+                    >
+
+                </div>
+
+                <a href="mailto:hello@example.com" class="contact-button">
+
+                    <span>Get in touch</span>
+
+                    <span aria-hidden="true">↗</span>
+
+                </a>
 
             </div>
 
@@ -300,7 +569,13 @@
 
     <footer class="site-footer">
 
-        <p>Copyright &copy; 2026</p>
+        <div class="footer-inner">
+
+            <p>Copyright &copy; 2026</p>
+
+            <a href="#home">Back to top ↑</a>
+
+        </div>
 
     </footer>
 
