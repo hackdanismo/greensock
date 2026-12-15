@@ -1,5 +1,25 @@
+// Register the SplitText plugin
+gsap.registerPlugin(SplitText);
 // Register the ScrollTrigger plugin
 gsap.registerPlugin(ScrollTrigger);
+
+if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    SplitText.create(".hero-title", {
+        type: "words",
+        mask: "words",
+        autoSplit: true,
+
+        onSplit(self) {
+            return gsap.from(self.words, {
+                yPercent: 120,
+                opacity: 0,
+                stagger: 0.12,
+                duration: 1.1,
+                ease: "power4.out"
+            });
+        }
+    });
+}
 
 // Select all h2 heading elements on the page and loop through each one
 gsap.utils.toArray("h2").forEach(heading => {
@@ -23,6 +43,7 @@ gsap.utils.toArray("h2").forEach(heading => {
     });
 });
 
+/**
 // Animate a heading on the page load
 gsap.from("h1", {
     // Starting position of the heading, 50px below end position
@@ -86,3 +107,4 @@ gsap.to(".box-three", {
         pin: true
     }
 });
+**/

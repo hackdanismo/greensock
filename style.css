@@ -8,3 +8,10 @@
     background: #88ce02;
     border-radius: 10px;
 }
+
+.hero-title {
+    font-size: clamp(3rem, 9vw, 7rem);
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -0.025em;
+}
