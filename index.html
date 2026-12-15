@@ -4,33 +4,33 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Description of the web page or website.">
-    <!-- Identifies the author (Optional) -->
-    <meta name="author" content="Author or company name">
-    <!-- Search engine crawler instructions, the index, follow is default (Optional) -->
-    <meta name="robots" content="index, follow">
-    <!-- Browser interface colour (Optional) -->
-    <meta name="theme-color" content="#fff">
-    <!-- Supported light and dark colour schemes (Optional) -->
-    <!--<meta name="color-scheme" content="light dark">-->
 
-    <!-- Open Graph (OG) to control how website appears when shared on messaging and social media platforms -->
+    <!-- Author -->
+    <meta name="author" content="Author or company name">
+
+    <!-- Search engine crawler instructions -->
+    <meta name="robots" content="index, follow">
+
+    <!-- Browser interface colour -->
+    <meta name="theme-color" content="#fff">
+
+    <!-- Open Graph -->
     <meta property="og:title" content="Webpage title">
     <meta property="og:description" content="Description of the web page.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://example.com/">
-    <!-- A common recommended social preview image size is 1200 x 630 pixels. -->
     <meta property="og:image" content="https://example.com/assets/social.jpg">
     <meta property="og:image:alt" content="Description of the preview image">
     <meta property="og:site_name" content="Website name">
     <meta property="og:locale" content="en_GB">
 
-    <!-- Twitter / X meta tags -->
+    <!-- Twitter / X -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Webpage title">
     <meta name="twitter:description" content="Description of the web page.">
     <meta name="twitter:image" content="https://example.com/assets/social.jpg">
 
-    <title>Greensock (GSAP)</title>
+    <title>GreenSock (GSAP)</title>
 
     <!-- Canonical URL -->
     <link rel="canonical" href="https://example.com/">
@@ -43,75 +43,266 @@
     <link rel="stylesheet" href="reset.css">
     <link rel="stylesheet" href="structure.css">
     <link rel="stylesheet" href="style.css">
-    <!-- JavaScript scripts -->
+
+    <!-- GSAP core library -->
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js" defer></script>
+
+    <!-- GSAP SplitText plugin -->
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/SplitText.min.js" defer></script>
+
+    <!-- GSAP ScrollTrigger plugin -->
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/ScrollTrigger.min.js" defer></script>
+
+    <!-- Custom JavaScript -->
     <script src="script.js" defer></script>
+
 </head>
+
 <body>
-    <header>
-        <nav aria-label="Primary">
-            <!-- Navigation links -->
+
+    <!-- ======================================
+         SITE HEADER
+    ======================================= -->
+
+    <header class="site-header">
+
+        <div class="header-inner">
+
+            <!-- Website logo -->
+            <a href="#home" class="site-logo">
+                studio.
+            </a>
+
+            <!-- Menu toggle button -->
+            <button
+                class="menu-toggle"
+                type="button"
+                aria-expanded="false"
+                aria-controls="primary-navigation"
+                hidden
+            >
+
+                <span class="menu-label">Menu</span>
+
+                <!-- Hamburger icon -->
+                <span class="menu-icon" aria-hidden="true">
+                    <span class="menu-line"></span>
+                    <span class="menu-line"></span>
+                </span>
+
+            </button>
+
+        </div>
+
+        <!-- ======================================
+             FULLSCREEN NAVIGATION
+        ======================================= -->
+
+        <nav
+            class="menu-overlay"
+            id="primary-navigation"
+            aria-label="Primary"
+        >
+
+            <div class="menu-content">
+
+                <p class="menu-caption">
+                    Navigation / 01—05
+                </p>
+
+                <ul class="menu-list">
+
+                    <li class="menu-item">
+
+                        <a href="#home" class="menu-link">
+
+                            <span class="menu-number" aria-hidden="true">
+                                01
+                            </span>
+
+                            <span class="menu-text">
+                                Home
+                            </span>
+
+                            <span class="menu-arrow" aria-hidden="true">
+                                ↗
+                            </span>
+
+                        </a>
+
+                    </li>
+
+                    <li class="menu-item">
+
+                        <a href="#about" class="menu-link">
+
+                            <span class="menu-number" aria-hidden="true">
+                                02
+                            </span>
+
+                            <span class="menu-text">
+                                About
+                            </span>
+
+                            <span class="menu-arrow" aria-hidden="true">
+                                ↗
+                            </span>
+
+                        </a>
+
+                    </li>
+
+                    <li class="menu-item">
+
+                        <a href="#services" class="menu-link">
+
+                            <span class="menu-number" aria-hidden="true">
+                                03
+                            </span>
+
+                            <span class="menu-text">
+                                Services
+                            </span>
+
+                            <span class="menu-arrow" aria-hidden="true">
+                                ↗
+                            </span>
+
+                        </a>
+
+                    </li>
+
+                    <li class="menu-item">
+
+                        <a href="#projects" class="menu-link">
+
+                            <span class="menu-number" aria-hidden="true">
+                                04
+                            </span>
+
+                            <span class="menu-text">
+                                Projects
+                            </span>
+
+                            <span class="menu-arrow" aria-hidden="true">
+                                ↗
+                            </span>
+
+                        </a>
+
+                    </li>
+
+                    <li class="menu-item">
+
+                        <a href="#contact" class="menu-link">
+
+                            <span class="menu-number" aria-hidden="true">
+                                05
+                            </span>
+
+                            <span class="menu-text">
+                                Contact
+                            </span>
+
+                            <span class="menu-arrow" aria-hidden="true">
+                                ↗
+                            </span>
+
+                        </a>
+
+                    </li>
+
+                </ul>
+
+                <!-- Navigation footer -->
+                <div class="menu-footer">
+
+                    <p>Design in motion.</p>
+
+                    <p>&copy; 2026</p>
+
+                </div>
+
+            </div>
+
         </nav>
+
     </header>
+
+    <!-- ======================================
+         MAIN CONTENT
+    ======================================= -->
 
     <main id="main-content" tabindex="-1">
 
-        <section class="section">
+        <!-- Hero section -->
+        <section class="section" id="home">
+
             <div class="container">
-                <h1 class="hero-title">Welcome to the Website</h1>
+
+                <h1 class="hero-title">
+                    Welcome to the Website
+                </h1>
+
             </div>
+
         </section>
-        
-        <section class="section">
+
+        <!-- About section -->
+        <section class="section" id="about">
+
             <div class="container">
+
                 <h2>Section Heading</h2>
+
             </div>
+
         </section>
 
-        <section class="section">
+        <!-- Services section -->
+        <section class="section" id="services">
+
             <div class="container">
+
                 <h2>Section Heading Two</h2>
+
             </div>
+
         </section>
 
-        <section class="section">
+        <!-- Projects section -->
+        <section class="section" id="projects">
+
             <div class="container">
+
                 <h2>Section Heading Three</h2>
+
             </div>
+
         </section>
 
-        <section class="section">
+        <!-- Contact section -->
+        <section class="section" id="contact">
+
             <div class="container">
+
                 <h2>Section Heading Four</h2>
+
             </div>
+
         </section>
 
     </main>
 
-        <!--<h1>Heading Example</h1>
+    <!-- ======================================
+         SITE FOOTER
+    ======================================= -->
 
-        <div class="box"></div>
+    <footer class="site-footer">
 
-        <div class="spacer"></div>
-
-        <h2>Second heading</h2>
-
-        <div class="spacer"></div>
-
-        <div class="box box-two"></div>
-
-        <div class="spacer"></div>
-
-        <div class="box box-three"></div>-->
-
-    <footer>
         <p>Copyright &copy; 2026</p>
+
     </footer>
 
-    <!-- Add Greensock (GSAP) from CDN link -->
-    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
-    <!-- GSAP SplitText script to handle hero title animation. Must be same version as GSAP -->
-    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/SplitText.min.js"></script>
-    <!-- GSAP ScrollTrigger script to handle page scroll animations. Must be same version as GSAP -->
-    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/ScrollTrigger.min.js"></script>
 </body>
 </html>
